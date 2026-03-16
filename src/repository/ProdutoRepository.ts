@@ -5,9 +5,9 @@ export interface ProdutoRepository {
     //CRUD 
     AdicionarProduto(produto: Produto): void;//criar, cadastrar.  CREATE DO CRUD
     listarProdutos(): void;
-    buscarProdutoPorId(produto: Produto): void;
+    buscarProdutoPorId(id: number): void;
     modificarPedido(produto : Produto): void;
-    deletarProdutoDoCarrinho(produto : Produto): void;
+    deletarProdutoDoCarrinho(id : number): void;
 
 
 

@@ -51,7 +51,7 @@ export abstract class Produto {
         console.log("ID: " + this._id);
         console.log("Nome: " + this._nome);
         console.log("Preço: R$ " + this._preco.toFixed(2));
-        console.log("Quantidade em estoque: " + this._quantidade);
+        console.log("Quantidade no carrinho: " + this._quantidade);
 
     }
 

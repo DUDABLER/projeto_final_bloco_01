@@ -1,9 +1,13 @@
 import readlinesync = require('readline-sync');
 import { Produto } from './src/model/Produto';
 import { ProdutoHidratante } from './src/model/ProdutoHidratante';
+import { ProdutoController } from './src/controller/ProdutoController';
 
 
 export function main() {
+
+    const carrinho: ProdutoController = new ProdutoController();
+
     
     let opcao: number;
 
@@ -30,7 +34,7 @@ export function main() {
         opcao = readlinesync.questionInt(" ");
 
         if (opcao === 6) {
-            console.log('Obrigado por comprar conosco! Volte sempre!');
+            console.log('\nObrigado por comprar conosco! Volte sempre!');
 
             sobre(); 
             process.exit(0);
@@ -49,32 +53,52 @@ export function main() {
                 console.log("Digite o preço do produto (R$): ");
                 const preco = readlinesync.questionInt(" ");
 
-                console.log("Digite a quantidade do produto que deseja adicionar (uds): ");
+                console.log("Digite a quantidade do produto que deseja adicionar ao carrinho (uds): ");
                 const quantidade = readlinesync.questionInt(" ");
 
                 console.log("Digite a cateforia (ex: Labial, Corporal, Capilar): ");
                 const categoria = readlinesync.question(" ");
 
-                const produto = new ProdutoHidratante(id, nome, preco, quantidade, categoria);
-                produto.visualizar();
+                const novoProduto = new ProdutoHidratante(id, nome, preco, quantidade, categoria);
+                carrinho.AdicionarProduto (novoProduto);
 
                 keyPress();
                 break;
 
             case 2:
                 console.log('\n\nVer catálogo de prdutos\n\n');
+                carrinho.listarProdutos();
 
                 keyPress();
                 break;
 
             case 3:
                 console.log('\n\nBuscar produto por ID.\n\n');
-
+                console.log('Digite o ID do produto que deseja buscar: ');
+                const idBusca = readlinesync.questionInt(" ");
+                carrinho.buscarProdutoPorId(idBusca);
                 keyPress();
                 break;
 
             case 4:
-                console.log('\n\nModificar pedido.\n\n');
+                console.log('\n\n Modificar quantidade do pedido \n');
+
+                console.log('Digite o ID do produto que deseja modificar: ');
+                const idModif = readlinesync.questionInt(" ");
+
+                const existe = carrinho.buscarNoArray(idModif);
+
+                if (existe != null) {
+                    console.log("Produto encontrado: " + existe.nome);
+                    console.log("Quantidade atual: " + existe.quantidade + " unidade(s)");
+                    console.log("\nDigite a nova quantidade: ");
+                    const quantNova = readlinesync.questionInt(" ");
+
+                    existe.quantidade = quantNova; 
+                    console.log("\nQuantidade atualizada para " + quantNova + " unidade(s)!");
+                } else {
+                    console.log('\nProduto com ID ' + idModif + ' não encontrado!');
+                }
 
                 keyPress();
                 break;
@@ -82,11 +106,18 @@ export function main() {
             case 5:
                 console.log('\n\nDeletar produto do carrinho.\n\n');
 
+                console.log('Digite o ID do produto que deseja remover: ');
+                const idDel = readlinesync.questionInt(" ");
+
+                carrinho.buscarNoArray(idDel);
+
                 keyPress();
                 break;
 
             default:
                 console.log('Opção inválida. Por favor, tente novamente.'); 
+                keyPress();
+                break;
         }
     }
 }
