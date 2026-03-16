@@ -1,13 +1,15 @@
 import readlinesync = require('readline-sync');
+import { Produto } from './src/model/Produto';
+import { ProdutoHidratante } from './src/model/ProdutoHidratante';
 
 
 export function main() {
     
     let opcao: number;
 
-        //desde a experiêncoia do cliente comprador:
+        //desde a experiência do cliente comprador:
     while (true) {
-        let opcao: number;
+        
         console.log('\n*******************************************************');
         console.log('       MENU DE COMRPAS CERES NATURAL COSMÉTICOS        ');
         console.log('*******************************************************');
@@ -37,6 +39,24 @@ export function main() {
         switch (opcao) {
             case 1:
                 console.log('\n\nAdicionar novo produto ao carrinho\n\n');
+                
+                console.log('Digite o ID do produto: ');
+                const id = readlinesync.questionInt(" ");
+
+                console.log('Digite o nome do produto: ');
+                const nome = readlinesync.question(" ");
+
+                console.log("Digite o preço do produto (R$): ");
+                const preco = readlinesync.questionInt(" ");
+
+                console.log("Digite a quantidade do produto que deseja adicionar (uds): ");
+                const quantidade = readlinesync.questionInt(" ");
+
+                console.log("Digite a cateforia (ex: Labial, Corporal, Capilar): ");
+                const categoria = readlinesync.question(" ");
+
+                const produto = new ProdutoHidratante(id, nome, preco, quantidade, categoria);
+                produto.visualizar();
 
                 keyPress();
                 break;
